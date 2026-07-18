@@ -7,6 +7,7 @@ import { CategoryCard } from '../components/CategoryCard';
 import { CTABand } from '../components/CTABand';
 import { DynamicIcon } from '../components/DynamicIcon';
 import { Counter } from '../components/Counter';
+import { RotatingShowcase } from '../components/RotatingShowcase';
 
 export const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -175,6 +176,9 @@ export const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* INTERACTIVE ROTATING CORE DIVISION SHOWCASE */}
+      <RotatingShowcase />
 
       {/* 3. WHAT WE OFFER (PRODUCT CATEGORIES) */}
       <section id="what-we-offer" className="bg-bgdark text-white py-20 lg:py-28 text-left border-t border-b border-white/5 relative overflow-hidden">
