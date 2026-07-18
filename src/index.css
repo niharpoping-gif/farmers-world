@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-bgdark: #0B0F0D;
+  --color-bglight: #F7F9F5;
+  --color-surface: #121814;
+  --color-primary: #3DDC97;
+  --color-secondary: #FFB627;
+  --color-accent: #4C8DFF;
+  --color-muted: #8A9490;
+  --color-ink: #0F1410;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bglight);
+    color: var(--color-ink);
+    font-size: 0.925rem; /* Slightly smaller, more elegant baseline font size */
+    line-height: 1.75; /* Spaced out, extremely readable line height */
+    letter-spacing: -0.01em; /* Modern, high-end letter rendering */
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em; /* Tighter letter-spacing for elegant bold headers */
+  }
+}
+
+/* Custom styles for animations or marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 75s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom glassmorphic cards and glows */
+.glow-on-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 20px rgba(61, 220, 151, 0.15);
+  border-color: rgba(61, 220, 151, 0.3);
+}
+
+/* Bento Grid Theme Specific Styles */
+.bento-card {
+  background: var(--color-surface);
+  border: 1px solid rgba(61, 220, 151, 0.06);
+  border-radius: 1rem; /* 16px */
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card:hover {
+  border-color: var(--color-primary);
+  background: rgba(61, 220, 151, 0.04);
+  box-shadow: 0 12px 30px -10px rgba(61, 220, 151, 0.18);
+  transform: translateY(-2px);
+}
+
+.bento-card-featured {
+  background: linear-gradient(135deg, var(--color-surface) 0%, #152219 100%);
+  border: 1px solid rgba(61, 220, 151, 0.2);
+}
+
+.bento-card-featured:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 15px 35px -8px rgba(61, 220, 151, 0.25);
+}
+
+.accent-glow-circle {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: var(--color-primary);
+  opacity: 0.1;
+  filter: blur(40px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bento-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary);
+}
+
+.bento-sub-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-muted);
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Farmers World",
+  "description": "Modern agritech supplier in Gaborone, Botswana, providing tools, irrigation, machinery, and crop inputs to local farmers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
